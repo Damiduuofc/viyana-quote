@@ -112,7 +112,7 @@ function priceHtml(d) {
   const left = d.includes.length
     ? `<h5>Package Includes</h5><ul>${['Complete menu as listed above', ...d.includes].map((x) => `<li ${E}>${esc(x)}</li>`).join('')}</ul>`
     : `<h5>Notes</h5><ul>${['Full menu as listed above', ...d.notes].map((x) => `<li ${E}>${esc(x)}</li>`).join('')}</ul>`;
-  return `<div class="price"><div class="l">${left}</div><div class="r"><small>Package Price</small><div class="amt" ${E}><sup>Rs.</sup>${money(p.per_person_price, 0)}/=</div><div class="per" ${E}>per person</div></div></div>`;
+  return `<div class="price"><div class="l">${left}</div><div class="r"><small>Package Price</small><div class="amt" ${E}><sup>Rs.</sup>${money(p.per_person_price, Number.isInteger(p.per_person_price) ? 0 : 2)}/=</div><div class="per" ${E}>per person</div></div></div>`;
 }
 
 function render(d) {
