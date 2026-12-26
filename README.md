@@ -10,7 +10,7 @@ api/parse.js   Vercel serverless function
 scripts/dev-server.js  plain Node server for your computer only (Vercel ignores it)
 ```
 
-The NVIDIA API key is used only on the server. It is never sent to the browser.
+Simple, single-price menu quotes can run without NVIDIA. API keys for other quotes are server-only.
 
 ## Run on your computer
 
@@ -24,9 +24,10 @@ The NVIDIA API key is used only on the server. It is never sent to the browser.
 1. Upload this folder to a **private** GitHub repository (`.env` is ignored, so the key is not uploaded).
 2. Go to vercel.com, sign in with GitHub, and click **Add New → Project**. Then pick the repository.
 3. Under **Environment Variables**, add:
-   - `NVIDIA_API_KEY` = your NVIDIA key
+   - `NVIDIA_PRIMARY_API_KEY` = optional first key to try for AI quotes
+   - `NVIDIA_API_KEY` = current key used as backup, or as the only key if no primary is set
    - `APP_PASSWORD` = a password for your staff (recommended, so strangers can't use your key)
-4. Click **Deploy**. You get a link like `https://viyana-quote.vercel.app`, which works on your phone too.
+4. Click **Deploy** (or redeploy after changing the keys). You get a link like `https://viyana-quote.vercel.app`, which works on your phone too.
 
 Other hosts (Render, Railway, a VPS) work too: run `npm run dev` and set the same environment variables.
 
